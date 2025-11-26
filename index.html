@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Intimate Gathering - RSVP</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100">
+<div id="root"></div>
+
+<script type="text/babel">
+function App() {
+  const [formData, setFormData] = React.useState({
+    name: "",
+    email: "",
+    contact: "",
+    attending: "Yes",
+  });
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert("RSVP Submitted! Thank you.");
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-cover bg-center p-6" style={{backgroundImage: "url('https://images.unsplash.com/photo-1549880181-56a44cf4a9a3?auto=format&fit=crop&w=1920&q=80')"}}>
+      <div className="backdrop-blur-md bg-white bg-opacity-70 p-10 rounded-2xl shadow-xl max-w-lg w-full border border-gray-300">
+        <h1 className="text-3xl font-serif text-center mb-3">Intimate Gathering</h1>
+        <p className="text-center font-light mb-6 tracking-wide">Three Day Event</p>
+        <div className="text-center mb-6">
+          <p>Thursday, December 4, 2025</p>
+          <p>Friday, December 5, 2025</p>
+          <p>Saturday, December 6, 2025</p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="grid gap-4">
+          <input required name="name" placeholder="Full Name" value={formData.name} onChange={handleChange} className="p-3 rounded-lg border" />
+          <input required name="email" placeholder="Email" value={formData.email} onChange={handleChange} className="p-3 rounded-lg border" />
+          <input required name="contact" placeholder="Contact Number" value={formData.contact} onChange={handleChange} className="p-3 rounded-lg border" />
+
+          <select name="attending" value={formData.attending} onChange={handleChange} className="p-3 rounded-lg border">
+            <option value="Yes">Attending</option>
+            <option value="No">Not Attending</option>
+          </select>
+
+          <button type="submit" className="mt-4 p-3 rounded-lg bg-black text-white hover:bg-gray-800 transition">Submit RSVP</button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
